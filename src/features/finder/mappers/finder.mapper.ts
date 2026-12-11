@@ -1,11 +1,16 @@
 import { toRate } from "@/features/search"
 import type {
   FinderCitiesNetwork,
+  FinderIndustriesNetwork,
   FinderMatchRequestNetwork,
   FinderMatchResponseNetwork,
   FinderResultNetwork,
 } from "../network/finder.network"
-import type { FinderAnswers, FinderMatch, FinderResult } from "../entities/finder.entity"
+import { toSqft, type FinderAnswers, type FinderIndustry, type FinderMatch, type FinderResult } from "../entities/finder.entity"
+
+export function toIndustries(n: FinderIndustriesNetwork | undefined): FinderIndustry[] {
+  return (n?.industries ?? []).filter((i) => i.key && i.name)
+}
 
 export function toCities(n: FinderCitiesNetwork | undefined): string[] {
   if (!n) return []
@@ -16,11 +21,11 @@ export function fromFinderAnswers(a: FinderAnswers): FinderMatchRequestNetwork {
   return {
     city: a.city,
     type: a.type,
-    areaSqft: a.areaSqft ?? 0,
+    areaSqft: a.areaAmount ? Math.round(toSqft(a.areaAmount, a.areaUnit)) : 0,
     goods: a.goods,
     industries: a.industries,
-    nearPort: a.nearPort,
-    nearRail: a.nearRail,
+    nearPort: false,
+    nearRail: false,
   }
 }
 

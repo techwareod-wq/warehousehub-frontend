@@ -37,3 +37,8 @@ export interface FinderMatchResponseNetwork {
 
 /** GET /v1/public/finder/cities (crunch answers `{cities}`; a bare list is accepted too). */
 export type FinderCitiesNetwork = { cities: string[] | null } | string[] | null
+
+/** GET /v1/public/finder/industries: the admin-managed industries, in admin order. */
+export interface FinderIndustriesNetwork {
+  industries: { key: string; name: string }[] | null
+}

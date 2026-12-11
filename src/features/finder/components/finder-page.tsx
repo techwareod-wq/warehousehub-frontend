@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, RotateCcw, Search } from "lucide-react"
 import { GlassButton, GlassButtonLink, GlassChip, GlassInput, glassSurface } from "@/components/glass"
-import { Checkbox, EmptyState, ErrorState, LoadingRows } from "@/components/common"
+import { EmptyState, ErrorState, LoadingRows } from "@/components/common"
 import { SectionBadge } from "@/components/site/section-heading"
 import { browserApi } from "@/core/api"
 import { BRAND } from "@/core/config/brand"
@@ -14,10 +14,13 @@ import { cn } from "@/lib/utils"
 import { wtAttr } from "@/lib/warehouse-type"
 import { finderApi } from "../api/finder.api"
 import {
+  AREA_UNITS,
   EMPTY_ANSWERS,
-  GOODS_OPTIONS,
-  INDUSTRY_OPTIONS,
+  OTHER_GOODS,
+  SPECIAL_STORAGE,
+  SQFT_PER_SQM,
   TYPE_OPTIONS,
+  toSqft,
   type FinderAnswers,
   type FinderResult,
 } from "../entities/finder.entity"
@@ -26,15 +29,11 @@ import { MatchCard } from "./match-card"
 
 const api = finderApi(browserApi)
 
-const SQFT_PER_SQM = 10.764
-
 const STEPS = [
   { title: "Which city?", hint: "Pick the city you need space in." },
   { title: "What type of warehouse?", hint: "Not sure? Leave it on Any." },
   { title: "How much space?", hint: "A rough figure is fine." },
   { title: "What are you storing?", hint: "Pick everything that applies." },
-  { title: "Industries served", hint: "Optional — pick any that apply." },
-  { title: "Location preferences", hint: "Optional — tick what matters to you." },
 ] as const
 
 function toggle<T>(list: T[], v: T): T[] {
@@ -50,12 +49,27 @@ function Chip({ on, onClick, wt, children }: { on: boolean; onClick: () => void;
   )
 }
 
+/** The line under the space input: the amount in the other units, or what to type. */
+function areaHint({ areaAmount, areaUnit }: FinderAnswers): string {
+  if (!areaAmount || areaAmount <= 0) {
+    if (areaUnit === "pallets") return "Enter how many standard pallets you need to store (about 12 sq ft each)."
+    return `Enter the floor area you need in ${areaUnit === "sqm" ? "square metres" : "square feet"}.`
+  }
+  const sqft = toSqft(areaAmount, areaUnit)
+  const sqm = `${formatNumber(Math.round(sqft / SQFT_PER_SQM))} sq m`
+  const ft = `${formatNumber(Math.round(sqft))} sq ft`
+  if (areaUnit === "sqft") return `≈ ${sqm}`
+  if (areaUnit === "sqm") return `≈ ${ft}`
+  return `≈ ${ft} (${sqm}) at about 12 sq ft per pallet`
+}
+
 /**
- * EXPERIMENTAL guided finder: six one-question steps, then the top matches
+ * EXPERIMENTAL guided finder: four one-question steps, then the top matches
  * from POST /v1/public/finder/match.
  */
 export function FinderPage() {
   const cities = useLoad(() => api.cities(), [])
+  const industries = useLoad(() => api.industries(), [])
   const [answers, setAnswers] = useState<FinderAnswers>(EMPTY_ANSWERS)
   const [step, setStep] = useState(0)
   const [submitted, setSubmitted] = useState(false)
@@ -71,12 +85,11 @@ export function FinderPage() {
   const valid = [
     answers.city !== "",
     true,
-    answers.areaSqft !== null && answers.areaSqft > 0,
-    answers.goods.length > 0,
-    true,
-    true,
+    answers.areaAmount !== null && answers.areaAmount > 0,
+    answers.industries.length > 0 || answers.goods.length > 0,
   ]
   const last = step === STEPS.length - 1
+  const areaUnit = AREA_UNITS.find((u) => u.value === answers.areaUnit) ?? AREA_UNITS[0]
 
   async function find() {
     abort.current?.abort()
@@ -120,7 +133,7 @@ export function FinderPage() {
             Find your <span className="bg-gradient-to-r from-glass-accent-text to-glass-accent bg-clip-text text-transparent">warehouse</span>
           </h1>
           <p className="mt-3 max-w-xl text-sm text-glass-text-3 sm:text-base">
-            Answer six quick questions and the {BRAND} engine picks your best matches.
+            Answer four quick questions and the {BRAND} engine picks your best matches.
           </p>
         </div>
 
@@ -182,63 +195,69 @@ export function FinderPage() {
               )}
 
               {step === 2 && (
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-3">
+                  <div role="group" aria-label="Unit" className="flex flex-wrap gap-2">
+                    {AREA_UNITS.map((u) => (
+                      <GlassChip
+                        key={u.value}
+                        selected={answers.areaUnit === u.value}
+                        onClick={() => set({ areaUnit: u.value })}
+                        className="h-9 px-4 text-sm font-medium"
+                      >
+                        {u.label}
+                      </GlassChip>
+                    ))}
+                  </div>
                   <div className="relative max-w-xs">
                     <GlassInput
                       type="number"
                       inputMode="numeric"
                       min={1}
-                      value={answers.areaSqft ?? ""}
+                      value={answers.areaAmount ?? ""}
                       onChange={(e) => {
                         const v = e.target.valueAsNumber
-                        set({ areaSqft: Number.isFinite(v) ? v : null })
+                        set({ areaAmount: Number.isFinite(v) ? v : null })
                       }}
-                      placeholder="e.g. 20000"
-                      aria-label="Space needed in sq ft"
-                      className="rounded-full pr-16 pl-5"
+                      placeholder={areaUnit.placeholder}
+                      aria-label={`Space needed in ${areaUnit.label}`}
+                      className="rounded-full pr-20 pl-5"
                       autoFocus
                     />
-                    <span className="pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 text-sm text-glass-text-3">sq ft</span>
+                    <span className="pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 text-sm text-glass-text-3">{areaUnit.label}</span>
                   </div>
-                  <p className="text-xs text-glass-text-3">
-                    {answers.areaSqft && answers.areaSqft > 0
-                      ? `≈ ${formatNumber(answers.areaSqft / SQFT_PER_SQM)} sq m`
-                      : "Enter the floor area you need in square feet."}
-                  </p>
+                  <p className="text-xs text-glass-text-3">{areaHint(answers)}</p>
                 </div>
               )}
 
               {step === 3 && (
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-wrap gap-2">
-                    {GOODS_OPTIONS.map((o) => (
-                      <Chip key={o.value} on={answers.goods.includes(o.value)} onClick={() => set({ goods: toggle(answers.goods, o.value) })}>
-                        {o.label}
+                <div className="flex flex-col gap-5">
+                  {industries.status === "error" ? (
+                    <ErrorState error={industries.error} onRetry={industries.reload} />
+                  ) : industries.status === "loading" ? (
+                    <LoadingRows rows={2} />
+                  ) : (
+                    <div className="flex flex-wrap gap-2">
+                      {industries.data.map((i) => (
+                        <Chip key={i.key} on={answers.industries.includes(i.key)} onClick={() => set({ industries: toggle(answers.industries, i.key) })}>
+                          {i.name}
+                        </Chip>
+                      ))}
+                      <Chip on={answers.goods.includes(OTHER_GOODS.value)} onClick={() => set({ goods: toggle(answers.goods, OTHER_GOODS.value) })}>
+                        {OTHER_GOODS.label}
                       </Chip>
-                    ))}
+                    </div>
+                  )}
+                  <div className="flex flex-col gap-2">
+                    <p className="text-xs font-semibold tracking-[0.16em] text-glass-text-3 uppercase">Special storage needed</p>
+                    <div className="flex flex-wrap gap-2">
+                      {SPECIAL_STORAGE.map((o) => (
+                        <Chip key={o.value} on={answers.goods.includes(o.value)} onClick={() => set({ goods: toggle(answers.goods, o.value) })}>
+                          {o.label}
+                        </Chip>
+                      ))}
+                    </div>
                   </div>
-                  {answers.goods.length === 0 && <p className="text-xs text-glass-text-3">Pick at least one.</p>}
-                </div>
-              )}
-
-              {step === 4 && (
-                <div className="flex flex-wrap gap-2">
-                  {INDUSTRY_OPTIONS.map((o) => (
-                    <Chip
-                      key={o.value}
-                      on={answers.industries.includes(o.value)}
-                      onClick={() => set({ industries: toggle(answers.industries, o.value) })}
-                    >
-                      {o.label}
-                    </Chip>
-                  ))}
-                </div>
-              )}
-
-              {step === 5 && (
-                <div className="flex flex-col gap-4">
-                  <Checkbox checked={answers.nearPort} onChange={(nearPort) => set({ nearPort })} label="Near a port" />
-                  <Checkbox checked={answers.nearRail} onChange={(nearRail) => set({ nearRail })} label="Near a railway / rail terminal" />
+                  {!valid[3] && <p className="text-xs text-glass-text-3">Pick at least one.</p>}
                 </div>
               )}
             </div>
