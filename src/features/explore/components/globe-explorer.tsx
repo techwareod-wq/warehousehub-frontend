@@ -196,7 +196,7 @@ function toGeoJSON(list: ExploreWarehouse[]): Parameters<GeoJSONSource["setData"
     features: list.map((w) => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: [w.lng, w.lat] },
-      properties: { id: w.shortId, type: w.type ?? "" },
+      properties: { id: w.shortId, type: wtAttr(w.type) ?? "" },
     })),
   }
 }

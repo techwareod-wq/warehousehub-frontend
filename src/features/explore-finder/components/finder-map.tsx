@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react"
 import type { ExpressionSpecification, GeoJSONSource, Map as MapLibreMap } from "maplibre-gl"
 import { cn } from "@/lib/utils"
 import { addClusterRingImages, CLUSTER_RING_IMAGE, clusterRingSize } from "@/lib/cluster-donut"
-import { TYPE_CLUSTER_PROPERTIES, typeColorExpression, UNKNOWN_TYPE_FILL } from "@/lib/warehouse-type"
+import { TYPE_CLUSTER_PROPERTIES, typeColorExpression, UNKNOWN_TYPE_FILL, wtAttr } from "@/lib/warehouse-type"
 import type { FinderWarehouse, LatLng } from "../entities/finder.entity"
 import { INDIA, INK, STYLE_URL } from "../lib/map"
 
@@ -23,7 +23,7 @@ function toGeoJSON(list: FinderWarehouse[]): Collection {
   return {
     type: "FeatureCollection",
     features: list.flatMap((w) =>
-      w.loc ? [{ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [w.loc.lng, w.loc.lat] }, properties: { id: w.shortId, type: w.type } }] : [],
+      w.loc ? [{ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [w.loc.lng, w.loc.lat] }, properties: { id: w.shortId, type: wtAttr(w.type) ?? "" } }] : [],
     ),
   }
 }
