@@ -2,52 +2,57 @@ import "server-only"
 import { cache } from "react"
 import { ApiError } from "@/core/api"
 import { serverApi } from "@/core/api/server-client"
+import { getUserId } from "@/core/auth/server"
 import { env } from "@/core/config/env"
 import { profileApi } from "../api/users.api"
-import type { Profile, SiteFeature } from "../entities/users.entity"
+import { PUBLIC_SITE_FEATURES, type Profile, type SiteFeature } from "../entities/users.entity"
 
-export type SiteAccess =
-  | { kind: "signed-out" }
-  | { kind: "ok"; profile: Profile }
-  /** NEXT_PUBLIC_BYPASS_AUTH preview: a signed-out visitor browsing anonymously. */
-  | { kind: "public"; features: SiteFeature[] }
-
-/**
- * Features the backend serves to anonymous visitors (/v1/public/* routes run
- * WithOptionalJWT). Enquiries are left out: POST /v1/enquiries needs a session.
- * Only granted while NEXT_PUBLIC_BYPASS_AUTH=true.
- */
-const PUBLIC_PREVIEW_FEATURES: SiteFeature[] = ["search", "ai_search", "listings"]
+export type SiteAccess = { kind: "signed-out" } | { kind: "ok"; profile: Profile }
 
 /**
  * The visitor's site access for server pages: GET /v1/user/profile (sign-in
- * only, never feature-gated) carries their effective features. One call per
- * request, shared by the (site) layout and its pages.
+ * only, never feature-gated) carries their granted features. One call per
+ * request, shared by the (site) layout and its pages. Signed-out visitors
+ * skip the backend call entirely.
  */
 export const getSiteAccess = cache(async (): Promise<SiteAccess> => {
-  // NEXT_PUBLIC_DISABLE_CLERK: nobody can be signed in, so skip the profile call.
-  if (env.clerkDisabled) return { kind: "public", features: PUBLIC_PREVIEW_FEATURES }
+  // NEXT_PUBLIC_DISABLE_CLERK: nobody can be signed in.
+  if (env.clerkDisabled) return { kind: "signed-out" }
+  const userId = await getUserId()
+  if (!userId) return { kind: "signed-out" }
   try {
-    const profile = await profileApi(serverApi()).get()
-    if (!env.bypassAuth) return { kind: "ok", profile }
-    // Preview: signed-in visitors see at least what anonymous ones do.
-    return { kind: "ok", profile: { ...profile, features: [...new Set([...profile.features, ...PUBLIC_PREVIEW_FEATURES])] } }
+    return { kind: "ok", profile: await profileApi(serverApi()).get() }
   } catch (err) {
-    if (err instanceof ApiError && err.status === 401) {
-      return env.bypassAuth ? { kind: "public", features: PUBLIC_PREVIEW_FEATURES } : { kind: "signed-out" }
-    }
+    if (err instanceof ApiError && err.status === 401) return { kind: "signed-out" }
     throw err
   }
 })
 
-/** The visitor's effective site features (none when signed out without the preview flag). */
-export function siteFeatures(access: SiteAccess): SiteFeature[] {
-  if (access.kind === "ok") return access.profile.features
-  if (access.kind === "public") return access.features
-  return []
+/**
+ * Features every visitor has: the public ones, plus ai_search while the
+ * NEXT_PUBLIC_BYPASS_AUTH preview is on (crunch rate-limits anonymous AI search).
+ */
+const ANONYMOUS_FEATURES: SiteFeature[] = env.bypassAuth ? [...PUBLIC_SITE_FEATURES, "ai_search"] : PUBLIC_SITE_FEATURES
+
+/** The visitor's effective features: the anonymous ones plus whatever they were granted. */
+export async function getSiteFeatures(): Promise<SiteFeature[]> {
+  const access = await getSiteAccess()
+  const granted = access.kind === "ok" ? access.profile.features : []
+  return [...new Set([...ANONYMOUS_FEATURES, ...granted])]
 }
 
-/** Whether the visitor may use a site feature (false when signed out). */
+/** Whether the visitor may use a site feature (anonymous features are always true). */
 export async function hasSiteFeature(feature: SiteFeature): Promise<boolean> {
-  return siteFeatures(await getSiteAccess()).includes(feature)
+  return (await getSiteFeatures()).includes(feature)
+}
+
+/**
+ * Whether to offer the enquiry form / Contact links. Signed-out visitors get
+ * it (the form asks them to sign in); signed-in ones need the enquiries grant.
+ * Off while NEXT_PUBLIC_DISABLE_CLERK is on (nobody can sign in to send one).
+ */
+export async function canOfferEnquiry(): Promise<boolean> {
+  if (env.clerkDisabled) return false
+  const access = await getSiteAccess()
+  return access.kind === "signed-out" || access.profile.features.includes("enquiries")
 }

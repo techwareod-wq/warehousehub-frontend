@@ -3,14 +3,13 @@ import { GlassButton } from "@/components/glass"
 import { glassClerkAppearance } from "@/components/glass/clerk-appearance"
 import { getUserId } from "@/core/auth/server"
 import { env } from "@/core/config/env"
-import { hasSiteFeature } from "@/features/users/lib/server-access"
+import { canOfferEnquiry } from "@/features/users/lib/server-access"
 import { SiteNav } from "./site-nav"
 
 export async function SiteHeader() {
-  const [canSearch, canEnquire, userId] = await Promise.all([hasSiteFeature("search"), hasSiteFeature("enquiries"), getUserId()])
+  const [canEnquire, userId] = await Promise.all([canOfferEnquiry(), getUserId()])
   return (
     <SiteNav
-      canSearch={canSearch}
       canEnquire={canEnquire}
       signedIn={!!userId}
       actions={
