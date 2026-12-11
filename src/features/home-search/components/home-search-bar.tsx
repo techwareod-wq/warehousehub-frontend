@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { useAuth } from "@clerk/nextjs"
 import { ArrowRight, Loader2, Search } from "lucide-react"
 import { GlassButton, GlassInput, glassSurface } from "@/components/glass"
+import { env } from "@/core/config/env"
 import { useSiteFeature } from "@/features/users"
 import { cn } from "@/lib/utils"
 import { aiSearchHref, MAX_QUERY_CHARS } from "../lib/examples"
@@ -43,7 +44,8 @@ export function HomeSearchBar() {
       return
     }
     const href = aiSearchHref(text)
-    if (isLoaded && !isSignedIn) {
+    // NEXT_PUBLIC_BYPASS_AUTH preview: anonymous visitors search without signing in.
+    if (!env.bypassAuth && isLoaded && !isSignedIn) {
       // Clerk's <SignIn /> sends the visitor to redirect_url once they're in.
       const back = new URL(href, window.location.origin).toString()
       startTransition(() => router.push(`/sign-in?redirect_url=${encodeURIComponent(back)}`))

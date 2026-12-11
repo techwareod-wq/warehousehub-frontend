@@ -202,11 +202,12 @@ export function toFilterCatalog(n: PublicCatalogNetwork): FilterCatalog {
 export function toMapData(n: MapResponseNetwork): MapData {
   const bbox = n.bbox && n.bbox.length === 4 ? (n.bbox as [number, number, number, number]) : null
   return {
-    points: (n.points ?? []).map(([shortId, lat, lng, priceBand], i) => ({
+    points: (n.points ?? []).map(([shortId, lat, lng, priceBand, type], i) => ({
       shortId,
       lat,
       lng,
       priceBand,
+      type: type ?? "",
       id: n.adminPoints?.[i]?.id,
       status: n.adminPoints?.[i]?.status,
     })),

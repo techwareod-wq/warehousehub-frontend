@@ -23,6 +23,7 @@ import { Reveal } from "@/components/site/reveal"
 import { SectionBadge, SectionIntro } from "@/components/site/section-heading"
 import { hasSiteFeature } from "@/features/users/lib/server-access"
 import { cn } from "@/lib/utils"
+import { env } from "@/core/config/env"
 
 export const metadata: Metadata = {
   title: "Nexus Engine",
@@ -76,7 +77,9 @@ const FLOW = [
 const STACK: { title: string; body: string; icon: LucideIcon }[] = [
   {
     title: "Requirement-led search",
-    body: "Search by place, area, rent, industry and facilities, ranked by fit, distance, price or size.",
+    body: env.showPrices
+      ? "Search by place, area, rent, industry and facilities, ranked by fit, distance, price or size."
+      : "Search by place, area, industry and facilities, ranked by fit, distance or size.",
     icon: Search,
   },
   {

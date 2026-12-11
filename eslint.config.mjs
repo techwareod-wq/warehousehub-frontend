@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Remotion trailer is its own package (trailer/package.json).
+    "trailer/**",
   ]),
 ]);
 

@@ -17,7 +17,7 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: { default: `${BRAND} — find warehouse space`, template: `%s · ${BRAND}` },
-  description: "Search verified warehouses by location, size, price and the facilities your business needs.",
+  description: `Search verified warehouses by location, size${env.showPrices ? ", price" : ""} and the facilities your business needs.`,
 }
 
 export const viewport: Viewport = {

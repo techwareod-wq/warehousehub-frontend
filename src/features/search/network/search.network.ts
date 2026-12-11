@@ -131,7 +131,8 @@ export interface PublicCatalogNetwork {
 
 /** GET /v1/public/search/map */
 export interface MapResponseNetwork {
-  points: [string, number, number, number][] | null
+  /** [shortId, lat, lng, priceBand, type]; type ("general" | "ftwz" | "bonded" | "") is absent on older backends. */
+  points: [string, number, number, number, string?][] | null
   bbox: number[] | null
   total: number
   /** GET /v1/admin/search/map only: warehouse id + status, in points order. */

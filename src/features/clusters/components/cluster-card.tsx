@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react"
 import { formatNumber } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import type { Cluster } from "../entities/clusters.entity"
+import { env } from "@/core/config/env"
 
 function rupees(v: number): string {
   return `₹${formatNumber(v, v % 1 === 0 ? 0 : 1)}`
@@ -25,7 +26,7 @@ export function ClusterCard({ cluster, className }: { cluster: Cluster; classNam
     <Link
       href={href}
       className={cn("gl-surface gl-plain gl-lift gl-accent-edge gl-focus group relative block overflow-hidden rounded-[24px]", className)}
-      aria-label={`${cluster.name}${place ? `, ${place}` : ""}: ${cluster.listings} listing${cluster.listings === 1 ? "" : "s"}, ${formatRateRange(cluster.rateMin, cluster.rateMax)}`}
+      aria-label={`${cluster.name}${place ? `, ${place}` : ""}: ${cluster.listings} listing${cluster.listings === 1 ? "" : "s"}${env.showPrices ? `, ${formatRateRange(cluster.rateMin, cluster.rateMax)}` : ""}`}
     >
       <div className="aspect-[5/4] overflow-hidden sm:aspect-[3/4]">
         {cluster.coverUrl ? (
@@ -51,7 +52,7 @@ export function ClusterCard({ cluster, className }: { cluster: Cluster; classNam
       <div className="absolute inset-x-6 top-6">
         <h3 className="font-heading text-3xl leading-none font-bold tracking-tight text-white uppercase">{cluster.name}</h3>
         {place && <p className="mt-2 text-xs font-medium tracking-wide text-white/80 uppercase">{place}</p>}
-        <p className="mt-2 text-xs font-bold text-glass-accent-text">{formatRateRange(cluster.rateMin, cluster.rateMax)}</p>
+        {env.showPrices && <p className="mt-2 text-xs font-bold text-glass-accent-text">{formatRateRange(cluster.rateMin, cluster.rateMax)}</p>}
         {hubs.length > 0 && (
           <p className="mt-3 text-xs leading-relaxed text-white/75">
             {hubs.join(" · ")}

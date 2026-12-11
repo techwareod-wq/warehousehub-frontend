@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import { formatAreaSqft, formatNumber } from "@/lib/format"
 import type { ListingCard } from "../entities/search.entity"
 import { formatRate } from "../lib/rate"
+import { env } from "@/core/config/env"
 
 export function ListingCardView({ card, industryNames }: { card: ListingCard; industryNames?: Record<string, string> }) {
   const place = [card.locality, card.city].filter(Boolean).join(", ")
@@ -50,7 +51,7 @@ export function ListingCardView({ card, industryNames }: { card: ListingCard; in
             </span>
           )}
         </div>
-        <p className="font-heading text-lg font-semibold text-glass-accent-text">{formatRate(card.rate)}</p>
+        {env.showPrices && <p className="font-heading text-lg font-semibold text-glass-accent-text">{formatRate(card.rate)}</p>}
         {card.industries.length > 0 && (
           <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
             {card.industries.slice(0, 5).map((i) => (

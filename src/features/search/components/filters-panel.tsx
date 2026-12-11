@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils"
 import type { Bounds, FilterCatalog, FilterFieldDef, FilterGroupDef, MinMax, SearchQuery } from "../entities/search.entity"
 import { clearItem, isActive, isNumeric, type FilterItem } from "../lib/filter-items"
 import { RangeSliderRow } from "./range-slider-row"
+import { env } from "@/core/config/env"
 
 type Facets = {
   chips: Record<string, number>
@@ -301,13 +302,15 @@ export function FiltersPanel({
         bounds={grown[AREA] ?? null}
         onChange={(areaSqft) => set({ areaSqft })}
       />
-      <RangeSliderRow
-        label="Rent"
-        unit="₹ / sq ft / month"
-        value={query.pricePerSqft}
-        bounds={grown[PRICE] ?? null}
-        onChange={(pricePerSqft) => set({ pricePerSqft })}
-      />
+      {(env.showPrices || staffTags) && (
+        <RangeSliderRow
+          label="Rent"
+          unit="₹ / sq ft / month"
+          value={query.pricePerSqft}
+          bounds={grown[PRICE] ?? null}
+          onChange={(pricePerSqft) => set({ pricePerSqft })}
+        />
+      )}
 
       {tree.length > 0 && (
         <div className="flex flex-col gap-3">

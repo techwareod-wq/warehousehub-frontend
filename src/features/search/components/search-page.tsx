@@ -156,7 +156,7 @@ export function SearchPage({ catalog }: { catalog: FilterCatalog | null }) {
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={2}
-            placeholder="e.g. 20,000 sq ft warehouse with cold storage and 2 loading docks, under ₹30 per sq ft"
+            placeholder={`e.g. 20,000 sq ft warehouse with cold storage and 2 loading docks${env.showPrices ? ", under ₹30 per sq ft" : ""}`}
             className="resize-none rounded-[20px] text-base sm:text-sm"
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {

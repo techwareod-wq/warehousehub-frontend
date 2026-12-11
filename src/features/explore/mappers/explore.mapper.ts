@@ -46,6 +46,7 @@ export function toExploreWarehouses(cards: ListingCard[], points: MapPoint[]): E
       ratePerSqft: ratePerSqft(c.rate),
       industries: c.industries,
       coverUrl: c.coverUrl,
+      type: p.type || undefined,
     })
   }
   return out

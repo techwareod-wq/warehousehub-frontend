@@ -1,4 +1,5 @@
 import type { Rate } from "@/features/search"
+import { env } from "@/core/config/env"
 
 export type WarehouseType = "" | "bonded" | "general" | "ftwz"
 export type StorageUnit = "sqft" | "pallets"
@@ -32,11 +33,14 @@ export const FEATURE_OPTIONS: { value: FeatureKey; label: string }[] = [
   { value: "fire_noc", label: "Fire NOC" },
 ]
 
-export const SORT_OPTIONS: { value: FinderSort; label: string }[] = [
+const ALL_SORT_OPTIONS: { value: FinderSort; label: string }[] = [
   { value: "distance", label: "Distance" },
   { value: "area", label: "Area" },
   { value: "rate", label: "Rate" },
 ]
+
+/** Price sorts are dropped while prices are hidden (env.showPrices). */
+export const SORT_OPTIONS = ALL_SORT_OPTIONS.filter((o) => env.showPrices || o.value !== "rate")
 
 export interface FinderFilters {
   place: string

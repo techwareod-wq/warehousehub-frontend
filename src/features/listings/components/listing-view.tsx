@@ -5,6 +5,7 @@ import { StaticPin } from "@/components/maps/static-pin"
 import { formatAreaSqft } from "@/lib/format"
 import { formatRate } from "@/features/search"
 import type { Listing, PublicNode } from "../entities/listings.entity"
+import { env } from "@/core/config/env"
 
 const DOC_LABELS: Record<string, string> = {
   floor_plan: "Floor plan",
@@ -85,7 +86,7 @@ export function ListingView({ listing, industryNames }: { listing: Listing; indu
             </span>
           )}
         </div>
-        <p className="font-heading text-2xl text-glass-accent-text">{formatRate(listing.rate)}</p>
+        {env.showPrices && <p className="font-heading text-2xl text-glass-accent-text">{formatRate(listing.rate)}</p>}
         {listing.industries.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {listing.industries.map((i) => (

@@ -1,12 +1,17 @@
+import { env } from "@/core/config/env"
+
 export type SortKey = "relevance" | "distance" | "price_asc" | "price_desc" | "area_desc"
 
-export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
+const ALL_SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "relevance", label: "Best match" },
   { value: "distance", label: "Nearest" },
   { value: "price_asc", label: "Price: low to high" },
   { value: "price_desc", label: "Price: high to low" },
   { value: "area_desc", label: "Largest first" },
 ]
+
+/** Price sorts are dropped while prices are hidden (env.showPrices). */
+export const SORT_OPTIONS = ALL_SORT_OPTIONS.filter((o) => env.showPrices || !o.value.startsWith("price_"))
 
 export interface MinMax {
   min?: number
@@ -181,6 +186,8 @@ export interface MapPoint {
   lng: number
   /** 0 = no price, 1–3 = cheapest → dearest third. */
   priceBand: number
+  /** Warehouse type ("general" | "ftwz" | "bonded"), "" when not on file; for the pin colour. */
+  type: string
   /** Admin map only. */
   id?: string
   status?: string

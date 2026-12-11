@@ -72,7 +72,7 @@ const STEPS = [
   },
   {
     title: "Shortlist & site visits",
-    body: "You get a shortlist with specs and rent side by side. Our team arranges visits to the sites you pick.",
+    body: `You get a shortlist with specs${env.showPrices ? " and rent" : ""} side by side. Our team arranges visits to the sites you pick.`,
     icon: MapPinned,
     tone: "green",
   },
@@ -289,7 +289,7 @@ function Hero({ canSearch, canEnquire }: { canSearch: boolean; canEnquire: boole
           <span className="text-site-blue drop-shadow-[0_0_25px_rgba(59,130,246,0.3)]">warehouse space</span>
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-slate-200/80 sm:mt-8 sm:text-lg lg:text-xl">
-          Search verified industrial space by location, size, rent and facilities, or tell us what you need and let the Nexus engine
+          Search verified industrial space by location, size{env.showPrices ? ", rent" : ""} and facilities, or tell us what you need and let the Nexus engine
           match it.
         </p>
         {env.aiSearchEnabled ? (

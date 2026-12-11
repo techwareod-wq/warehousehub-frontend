@@ -2,6 +2,7 @@ import { Show, SignInButton, UserButton } from "@clerk/nextjs"
 import { auth } from "@clerk/nextjs/server"
 import { GlassButton } from "@/components/glass"
 import { glassClerkAppearance } from "@/components/glass/clerk-appearance"
+import { env } from "@/core/config/env"
 import { hasSiteFeature } from "@/features/users/lib/server-access"
 import { SiteNav } from "./site-nav"
 
@@ -13,6 +14,8 @@ export async function SiteHeader() {
       canEnquire={canEnquire}
       signedIn={!!userId}
       actions={
+        // NEXT_PUBLIC_BYPASS_AUTH preview: no Log in / user button.
+        env.bypassAuth ? null : (
         <>
           <Show when="signed-in">
             <UserButton appearance={glassClerkAppearance} />
@@ -25,6 +28,7 @@ export async function SiteHeader() {
             </SignInButton>
           </Show>
         </>
+        )
       }
     />
   )

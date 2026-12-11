@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import { formatRate } from "@/features/search"
 import { formatAreaSqft } from "@/lib/format"
 import type { FinderMatch } from "../entities/finder.entity"
+import { env } from "@/core/config/env"
 
 /** One finder match, linking to the listing page like the search cards. */
 export function MatchCard({ match }: { match: FinderMatch }) {
@@ -45,7 +46,7 @@ export function MatchCard({ match }: { match: FinderMatch }) {
             </span>
           )}
         </div>
-        <p className="font-heading text-lg font-semibold text-glass-accent-text">{formatRate(match.rate)}</p>
+        {env.showPrices && <p className="font-heading text-lg font-semibold text-glass-accent-text">{formatRate(match.rate)}</p>}
         {match.reason && <p className="text-sm text-glass-text-2">{match.reason}</p>}
         {match.matched.length > 0 && (
           <div className="mt-auto flex flex-wrap gap-1.5 pt-1">

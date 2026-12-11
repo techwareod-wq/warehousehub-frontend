@@ -1,0 +1,25 @@
+{
+  "name": "nexus-trailer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "30-second launch trailer for wareod.com, built with Remotion.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Trailer out/trailer.mp4",
+    "still": "remotion still Trailer out/poster.png --frame=840",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.546",
+    "@remotion/google-fonts": "4.0.546",
+    "@remotion/transitions": "4.0.546",
+    "lucide-react": "^1.11.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.546"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}

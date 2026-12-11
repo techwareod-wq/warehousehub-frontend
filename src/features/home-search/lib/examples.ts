@@ -2,7 +2,7 @@
 export const EXAMPLES = [
   "I want 1,000 sq ft bonded in Mumbai",
   "50,000 sqft general near Mundra",
-  "Cold storage in Pune under ₹30 per sqft",
+  "Cold storage in Pune for pharma",
   "Pharma warehouse near Hyderabad, at least 20,000 sqft",
   "DG capable racked warehouse near JNPT",
   "2 lakh sqft near Delhi airport",

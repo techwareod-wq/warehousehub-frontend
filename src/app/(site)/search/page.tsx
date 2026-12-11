@@ -5,10 +5,11 @@ import { SearchPage } from "@/features/search"
 import { loadFilterCatalog } from "@/features/search/lib/server-catalog"
 import { FeatureNotIncluded } from "@/components/site/no-site-access"
 import { hasSiteFeature } from "@/features/users/lib/server-access"
+import { env } from "@/core/config/env"
 
 export const metadata: Metadata = {
   title: "Search warehouses",
-  description: "Search warehouse space by location, size, rent and facilities.",
+  description: `Search warehouse space by location, size${env.showPrices ? ", rent" : ""} and facilities.`,
 }
 
 export default async function SearchRoute() {

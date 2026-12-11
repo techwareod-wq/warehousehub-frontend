@@ -343,7 +343,7 @@ function PopupCard({ w }: { w: ExploreWarehouse }) {
         <h4 className="font-heading text-lg leading-tight tracking-tight">{w.name}</h4>
         {placeOf(w) && <p className="text-xs text-muted-foreground">{placeOf(w)}</p>}
         <div className="flex items-baseline justify-between gap-2 text-sm">
-          <strong className="font-medium">{formatRate(w.rate)}</strong>
+          {env.showPrices && <strong className="font-medium">{formatRate(w.rate)}</strong>}
           {w.totalSqm > 0 && <span className="text-xs text-muted-foreground">{formatAreaSqft(w.totalSqm)}</span>}
         </div>
         <Link
@@ -840,7 +840,7 @@ export function GlobeExplorer({ catalog }: { catalog: FilterCatalog | null }) {
             cities and pay only for what you use.
           </p>
           <ul className="flex flex-col gap-2 text-sm text-white/85">
-            {["Go live in weeks, not months", "Grade A, cold chain and land parcels", "Transparent ₹/sq ft pricing"].map((b) => (
+            {["Go live in weeks, not months", "Grade A, cold chain and land parcels", env.showPrices ? "Transparent ₹/sq ft pricing" : "Verified listings with full specs"].map((b) => (
               <li key={b} className="flex items-center gap-2.5">
                 <Check className="size-4 shrink-0 text-[#3b82f6]" />
                 {b}
@@ -965,7 +965,7 @@ export function GlobeExplorer({ catalog }: { catalog: FilterCatalog | null }) {
               size="sm"
             />
           </div>
-          {hasRates && (
+          {env.showPrices && hasRates && (
             <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
               <span className="flex justify-between">
                 Max rate
@@ -1024,7 +1024,7 @@ export function GlobeExplorer({ catalog }: { catalog: FilterCatalog | null }) {
                       </span>
                     )}
                   </p>
-                  <p className="text-sm">{formatRate(w.rate)}</p>
+                  {env.showPrices && <p className="text-sm">{formatRate(w.rate)}</p>}
                 </div>
               </button>
             </li>

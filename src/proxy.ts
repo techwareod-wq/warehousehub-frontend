@@ -1,4 +1,5 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server"
+import { env } from "@/core/config/env"
 
 /**
  * Clerk on every request (so auth() works in pages and /api/proxy). For now
@@ -11,10 +12,15 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server"
  */
 const isOpen = createRouteMatcher(["/sign-in(.*)", "/sign-up(.*)", "/api(.*)", "/robots.txt", "/sitemap.xml"])
 
+// NEXT_PUBLIC_BYPASS_AUTH=true (temporary public preview): only the admin
+// panel and the visitor's own account still require a session. Clerk keeps
+// running either way, so auth() works and signed-in staff are unaffected.
+const isPrivate = createRouteMatcher(["/admin(.*)", "/account(.*)"])
+
 export default clerkMiddleware(async (auth, request) => {
-  if (!isOpen(request)) {
-    await auth.protect()
-  }
+  if (isOpen(request)) return
+  if (env.bypassAuth && !isPrivate(request)) return
+  await auth.protect()
 })
 
 export const config = {

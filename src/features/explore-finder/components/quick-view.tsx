@@ -14,6 +14,7 @@ import { typeBadge, wtAttr } from "@/lib/warehouse-type"
 import { TYPE_LABELS, type FinderFilters, type FinderWarehouse } from "../entities/finder.entity"
 import { distanceOf, placeOf, rentOf, SpecGrid } from "./finder-card"
 import { LocationMap } from "./location-map"
+import { env } from "@/core/config/env"
 
 /** Prefills the enquiry with the searched city and storage need, when set. */
 function enquiryMessage(f: FinderFilters): string {
@@ -150,10 +151,12 @@ export function QuickView({
 
                   <SpecGrid w={w} />
 
-                  <p className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-4">
-                    <span className="text-xs font-medium tracking-[0.08em] text-white/65 uppercase">Rent</span>
-                    <span className="text-lg font-bold text-[#60a5fa]">{rentOf(w)}</span>
-                  </p>
+                  {env.showPrices && (
+                    <p className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-4">
+                      <span className="text-xs font-medium tracking-[0.08em] text-white/65 uppercase">Rent</span>
+                      <span className="text-lg font-bold text-[#60a5fa]">{rentOf(w)}</span>
+                    </p>
+                  )}
 
                   {w.tags.length > 0 && (
                     <ul aria-label="Features" className="flex flex-wrap gap-1.5">

@@ -10,6 +10,7 @@ import { formatNumber } from "@/lib/format"
 import { typeBadge, wtAttr } from "@/lib/warehouse-type"
 import { TYPE_LABELS, type FinderWarehouse } from "../entities/finder.entity"
 import { MapThumb } from "./map-thumb"
+import { env } from "@/core/config/env"
 
 const DASH = "-"
 const MAX_TAGS = 3
@@ -115,7 +116,7 @@ export const FinderCard = forwardRef<
               </ul>
             )}
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[15px] font-bold text-[#60a5fa]">{rentOf(w)}</span>
+              {env.showPrices ? <span className="text-[15px] font-bold text-[#60a5fa]">{rentOf(w)}</span> : <span />}
               {/* The card itself opens the quick view; this is its visible affordance, not a separate tab stop. */}
               <span aria-hidden className="xf-pill inline-flex h-8 shrink-0 items-center rounded-full px-3.5 text-[13px] font-semibold">
                 Details

@@ -16,4 +16,17 @@ export const env = {
   aiSearchEnabled: process.env.NEXT_PUBLIC_AI_SEARCH === "true",
   /** Default country for search (India-only launch, D-003). */
   defaultCountry: process.env.NEXT_PUBLIC_DEFAULT_COUNTRY ?? "IN",
+  /**
+   * TEMPORARY public preview: "true" lets signed-out visitors browse the
+   * public site (no sign-in redirect, no Log in / user button in the header).
+   * Clerk stays wired; unset or "false" restores the sign-in gate. The admin
+   * panel, /account and enquiries still need a session either way.
+   */
+  bypassAuth: process.env.NEXT_PUBLIC_BYPASS_AUTH === "true",
+  /**
+   * Prices (rent per sq ft) on the public site: hidden unless "true". Off also
+   * removes the rent filter, price sorts and price wording. The admin panel
+   * always shows prices.
+   */
+  showPrices: process.env.NEXT_PUBLIC_SHOW_PRICES === "true",
 } as const
