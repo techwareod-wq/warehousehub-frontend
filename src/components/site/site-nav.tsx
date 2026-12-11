@@ -40,7 +40,7 @@ export function SiteNav({
     // Explore and Finder are public: shown to everyone, signed in or not.
     { href: "/explore", label: "Explore", show: true },
     { href: "/find", label: "Finder", show: finderEnabled }, // FINDER (remove to uninstall)
-    { href: "/nexus", label: "Nexus Engine", show: true },
+    { href: "/wareod", label: "WareOD Engine", show: true },
     { href: "/enquire", label: "Contact", show: canEnquire },
     { href: "/account", label: "Account", show: signedIn },
   ].filter((t) => t.show)
@@ -61,8 +61,8 @@ export function SiteNav({
           raised={scrolled || open}
           className="flex h-12 w-full items-center justify-between gap-4 rounded-full pr-2 pl-4 sm:pl-5"
         >
-          <Link href="/" className="gl-focus shrink-0 rounded-full py-1 transition-opacity hover:opacity-90" aria-label="Nexus home">
-            <Image src="/logo1.png" alt="Nexus" width={949} height={263} preload unoptimized className="block h-8 w-[116px] max-w-none" />
+          <Link href="/" className="gl-focus shrink-0 rounded-full py-1 transition-opacity hover:opacity-90" aria-label="WareOD home">
+            <Image src="/logo1.png" alt="WareOD" width={949} height={263} preload unoptimized className="block h-8 w-[116px] max-w-none" />
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">

@@ -7,7 +7,7 @@ import { env } from "@/core/config/env"
  * site is open to signed-out visitors: home, explore, finder, search, warehouse
  * detail and contact, plus sign-in / sign-up, the API proxy (the backend
  * decides per route; /v1/public/* search, listing and finder routes answer
- * anonymously), robots and the sitemap. Everything else (Account, Nexus
+ * anonymously), robots and the sitemap. Everything else (Account, WareOD
  * Engine, admin) needs a session; the admin layout then checks staff access
  * (whoami) and the backend enforces it again on every call.
  */
@@ -25,7 +25,7 @@ const isPublic = createRouteMatcher([
   "/sitemap.xml",
 ])
 
-// NEXT_PUBLIC_BYPASS_AUTH=true (temporary public preview): Nexus Engine opens
+// NEXT_PUBLIC_BYPASS_AUTH=true (temporary public preview): WareOD Engine opens
 // up too; only the admin panel and the visitor's own account need a session.
 const isPrivate = createRouteMatcher(["/admin(.*)", "/account(.*)"])
 

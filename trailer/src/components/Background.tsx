@@ -1,7 +1,7 @@
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion"
 import { C } from "../theme"
 
-/** Nexus navy with drifting blue/cyan glows and a masked blueprint grid (the site's .gl-page + hero). */
+/** WareOD navy with drifting blue/cyan glows and a masked blueprint grid (the site's .gl-page + hero). */
 export function Background({ hue = 0, grid = true }: { hue?: number; grid?: boolean }) {
   const frame = useCurrentFrame()
   const dx = Math.sin(frame / 70) * 6

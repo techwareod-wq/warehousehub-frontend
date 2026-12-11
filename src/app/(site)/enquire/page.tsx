@@ -31,7 +31,7 @@ export default async function EnquirePage() {
           </h1>
           <p className="mt-8 max-w-lg text-sm leading-relaxed text-glass-text-3">
             Ready-to-move space or something built to spec: share the area, location, budget and timeline, and our team will
-            come back with options matched by the Nexus engine.
+            come back with options matched by the WareOD engine.
           </p>
           <address className="mt-12 flex flex-col gap-6 not-italic">
             {ROWS.map((r) => (

@@ -2,6 +2,9 @@ import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/nexus", destination: "/wareod", permanent: true }]
+  },
   async headers() {
     return [
       {

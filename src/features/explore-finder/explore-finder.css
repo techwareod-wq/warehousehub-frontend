@@ -1,4 +1,4 @@
-/* EXPLORE-FILTERS: the finder's "liquid glass" surfaces (Nexus navy + blue).
+/* EXPLORE-FILTERS: the finder's "liquid glass" surfaces (WareOD navy + blue).
    Plain, unlayered CSS: it wins over Tailwind's layered utilities, so every
    state of a surface (hover, on, focus) lives here, and layout stays in Tailwind. */
 

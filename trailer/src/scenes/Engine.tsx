@@ -6,7 +6,7 @@ import { KineticLine } from "../components/Kinetic"
 import { pop, BOUNCY, SNAPPY, SOFT, ramp } from "../components/motion"
 import { C, FONT_DISPLAY, FONT_TEXT } from "../theme"
 
-// The home page's four stages and the Nexus page's confirmed-live WMS features.
+// The home page's four stages and the WareOD page's confirmed-live WMS features.
 const STEPS = [
   { title: "Requirement captured", icon: ClipboardList, color: C.blue },
   { title: "Matching & ranking", icon: ListOrdered, color: C.cyan },
@@ -21,7 +21,7 @@ const WMS = [
 ]
 const WMS_AT = 112
 
-/** Scene 4: the Nexus engine pipeline, then operations on Nexus WMS. */
+/** Scene 4: the WareOD engine pipeline, then operations on WareOD WMS. */
 export function Engine() {
   const frame = useCurrentFrame()
   const line = ramp(frame, 24, 84)
@@ -36,7 +36,7 @@ export function Engine() {
             <Network size={22} /> The process
           </Eyebrow>
         </div>
-        <KineticLine text="How the Nexus engine works" delay={4} stagger={3} size={88} accentWords={["Nexus", "engine", "works"]} accentColor={C.blueText} style={{ marginTop: 24 }} />
+        <KineticLine text="How the WareOD engine works" delay={4} stagger={3} size={88} accentWords={["WareOD", "engine", "works"]} accentColor={C.blueText} style={{ marginTop: 24 }} />
 
         {/* Steps */}
         <div style={{ position: "relative", marginTop: 60, transform: `translateY(${-shift * 30}px) scale(${1 - shift * 0.12})` }}>
@@ -109,7 +109,7 @@ export function Engine() {
         {/* WMS */}
         <div style={{ marginTop: 70, display: "flex", flexDirection: "column", alignItems: "center", gap: 26, opacity: ramp(frame, WMS_AT - 6, WMS_AT + 6) }}>
           <div style={{ fontFamily: FONT_TEXT, fontSize: 34, color: C.text2 }}>
-            Then run it on <span style={{ color: C.blueText, fontWeight: 700 }}>Nexus WMS</span>
+            Then run it on <span style={{ color: C.blueText, fontWeight: 700 }}>WareOD WMS</span>
           </div>
           <div style={{ display: "flex", gap: 22 }}>
             {WMS.map((w, i) => {

@@ -172,7 +172,7 @@ html:has(.dark) {
   --sidebar-ring: #5b8deb;
 }
 
-/* Public site: liquid glass on Nexus navy, blue the one strong accent.
+/* Public site: liquid glass on WareOD navy, blue the one strong accent.
    Scoped to .site (the (site) layout) so the admin theme is untouched; the
    html:has() arm reaches portals (dialogs, popovers, toasts) opened from the
    site. The shadcn primitives read these, so they turn glass here too.
@@ -278,7 +278,7 @@ html:has(.gl-classic) {
 
 /* ── Liquid glass ─────────────────────────────────────────────────────────
    The public site's surface system, lifted from the Explore finder
-   (explore-finder.css): deep Nexus navy, soft blue/cyan glows, frosted white
+   (explore-finder.css): deep WareOD navy, soft blue/cyan glows, frosted white
    surfaces and a blue accent for selected / active states. Components in
    src/components/glass use these classes; pages can use them directly.
    Rules: at most two backdrop-filters stacked; repeated list items use

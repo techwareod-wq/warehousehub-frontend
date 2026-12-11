@@ -6,7 +6,7 @@ import { Wordmark } from "./wordmark"
 const NAV = [
   { href: "/search", label: "Warehouses" },
   { href: "/explore", label: "Explore" },
-  { href: "/nexus", label: "Nexus Engine" },
+  { href: "/wareod", label: "WareOD Engine" },
   { href: "/enquire", label: "Contact" },
 ]
 
@@ -22,7 +22,7 @@ export function SiteFooter() {
               <Wordmark />
             </Link>
             <p className="max-w-md text-sm leading-relaxed text-glass-text-3">
-              Verified warehouse space across India, matched to your requirement by the Nexus engine and run day to day on our
+              Verified warehouse space across India, matched to your requirement by the WareOD engine and run day to day on our
               warehouse management system.
             </p>
           </div>

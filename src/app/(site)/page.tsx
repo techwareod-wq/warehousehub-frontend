@@ -47,11 +47,11 @@ const VALUES = [
   },
   {
     title: "Requirement-led matching",
-    body: "Tell us the size, location, budget and industry. The Nexus engine ranks warehouses by how well they fit.",
+    body: "Tell us the size, location, budget and industry. The WareOD engine ranks warehouses by how well they fit.",
     icon: Network,
   },
   {
-    title: "Operations on Nexus WMS",
+    title: "Operations on WareOD WMS",
     body: "Once you move in, inbound GRNs, container-wise stock and delivery notes run on our warehouse management system.",
     icon: Layers,
   },
@@ -78,7 +78,7 @@ const STEPS = [
   },
   {
     title: "Commercials & go-live",
-    body: "Terms are agreed and paperwork closed. Operations go live with inbound, stock and dispatch on Nexus WMS.",
+    body: "Terms are agreed and paperwork closed. Operations go live with inbound, stock and dispatch on WareOD WMS.",
     icon: Handshake,
     tone: "blue",
   },
@@ -180,7 +180,7 @@ export default async function HomePage() {
               badge="The process"
               badgeIcon={<Network aria-hidden className="size-3" />}
               title="How the"
-              accent="Nexus engine works"
+              accent="WareOD engine works"
               lede="From a first requirement to a live, running warehouse in four clear stages."
             />
           </Reveal>
@@ -210,8 +210,8 @@ export default async function HomePage() {
             </ol>
           </div>
           <p className="mt-10 text-center">
-            <Link href="/nexus" className="gl-focus inline-flex items-center gap-2 rounded-sm text-xs font-bold tracking-widest text-glass-accent-text uppercase hover:underline">
-              Inside the Nexus engine <ArrowRight className="size-3.5" />
+            <Link href="/wareod" className="gl-focus inline-flex items-center gap-2 rounded-sm text-xs font-bold tracking-widest text-glass-accent-text uppercase hover:underline">
+              Inside the WareOD engine <ArrowRight className="size-3.5" />
             </Link>
           </p>
         </div>
@@ -247,7 +247,7 @@ export default async function HomePage() {
               Can&apos;t find the <span className="text-glass-accent-text">right fit?</span>
             </h2>
             <p className="max-w-md text-sm text-muted-foreground">
-              Describe the space you need and our team will run it through the Nexus engine for you.
+              Describe the space you need and our team will run it through the WareOD engine for you.
             </p>
             {canEnquire && (
               <GlassButtonLink href="/enquire" size="lg" className="font-heading font-bold tracking-widest uppercase">
@@ -289,7 +289,7 @@ function Hero({ canSearch, canEnquire }: { canSearch: boolean; canEnquire: boole
           <span className="text-site-blue drop-shadow-[0_0_25px_rgba(59,130,246,0.3)]">warehouse space</span>
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-slate-200/80 sm:mt-8 sm:text-lg lg:text-xl">
-          Search verified industrial space by location, size{env.showPrices ? ", rent" : ""} and facilities, or tell us what you need and let the Nexus engine
+          Search verified industrial space by location, size{env.showPrices ? ", rent" : ""} and facilities, or tell us what you need and let the WareOD engine
           match it.
         </p>
         {env.aiSearchEnabled ? (

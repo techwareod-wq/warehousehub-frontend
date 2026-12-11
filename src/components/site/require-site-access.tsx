@@ -4,7 +4,7 @@ import { getSiteAccess } from "@/features/users/lib/server-access"
 import { NoSiteAccess } from "./no-site-access"
 
 /**
- * Gate for the signed-in-only site pages (Account, Nexus Engine). proxy.ts
+ * Gate for the signed-in-only site pages (Account, WareOD Engine). proxy.ts
  * already sends signed-out visitors to sign-in; this covers a stale session
  * and shows "no access yet" to accounts with no granted features. While the
  * NEXT_PUBLIC_BYPASS_AUTH preview is on, signed-out visitors see the page

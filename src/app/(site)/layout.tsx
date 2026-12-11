@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic"
 
 /**
  * Layout for the public site. Home, Explore, Finder, Search, warehouse pages
- * and Contact are open to everyone; Account and Nexus Engine need sign-in
+ * and Contact are open to everyone; Account and WareOD Engine need sign-in
  * (proxy.ts) and some granted access (RequireSiteAccess on those pages).
  * The provider carries the visitor's effective features (public + granted).
  * The public site is always dark (the admin panel has its own theme toggle);

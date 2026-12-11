@@ -5,7 +5,7 @@
  */
 export const STYLE_URL = "https://tiles.openfreemap.org/styles/dark"
 
-/** Nexus palette (globals.css --site-blue / --site-cyan). */
+/** WareOD palette (globals.css --site-blue / --site-cyan). */
 export const BLUE = "#3b82f6"
 export const CYAN = "#22d3ee"
 export const INK = "#07131d"

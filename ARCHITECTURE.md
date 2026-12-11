@@ -2,7 +2,7 @@
 
 How this repo is built, and the rules new code has to follow so it reads like the rest of it. `README.md` covers running and deploying the app. `CLAUDE.md` / `AGENTS.md` hold the short versions of the rules below.
 
-> **Scope.** This repo is **frontend only**: one Next.js app that serves both the public site ("Nexus") and the staff admin panel. The backend is **crunch**, a separate Go API. Handlers, services, repositories, the database, collections and token *verification* all live in crunch. This document covers only what the frontend relies on from crunch (the envelope, error codes, pagination, optimistic concurrency, permissions). Where a topic you asked about has no frontend equivalent, the section says so.
+> **Scope.** This repo is **frontend only**: one Next.js app that serves both the public site ("WareOD") and the staff admin panel. The backend is **crunch**, a separate Go API. Handlers, services, repositories, the database, collections and token *verification* all live in crunch. This document covers only what the frontend relies on from crunch (the envelope, error codes, pagination, optimistic concurrency, permissions). Where a topic you asked about has no frontend equivalent, the section says so.
 
 ---
 
@@ -45,7 +45,7 @@ src/
     layout.tsx             <ClerkProvider>, fonts, globals.css, <Toaster/>
     globals.css            all design tokens + .gl-* glass classes (the one global stylesheet)
     (site)/                public site group: layout = feature gate + header/footer, always dark
-      page.tsx, search/, explore/, find/, nexus/, enquire/, account/, warehouses/[slug]/
+      page.tsx, search/, explore/, find/, wareod/, enquire/, account/, warehouses/[slug]/
     (admin)/admin/         admin group: layout = whoami gate + AdminShell; error.tsx boundary
       page.tsx, warehouses/, warehouses/[id]/, review/, needs-info/, enquiries/, enquiries/[id]/,
       attributes/, industries/, search/, analytics/, changes/, users/
@@ -392,7 +392,7 @@ There are **two visual languages**, scoped by CSS class:
 | | Public site `(site)` | Admin panel `/admin` |
 |---|---|---|
 | Wrapper | `<div className="dark site gl-page …">` | `ThemeProvider` (light / dark / system) inside `AdminShell` |
-| Look | "Liquid glass" on Nexus navy (`#0a1220`), blue accent, always dark | Neutral shadcn, zinc-950 rail, `#2f6fde` primary |
+| Look | "Liquid glass" on WareOD navy (`#0a1220`), blue accent, always dark | Neutral shadcn, zinc-950 rail, `#2f6fde` primary |
 | Fonts | Outfit (display, `font-heading`) + Plus Jakarta Sans (text) | Inter (`font-sans`) + Newsreader (`font-heading`) |
 | Components | `@/components/glass` + `@/components/site` (+ `ui` primitives, re-skinned by `.site` tokens) | `@/components/ui` + `@/components/common` |
 
@@ -424,7 +424,7 @@ There are **two visual languages**, scoped by CSS class:
 - **Route files are thin.** Set `metadata`, do the server-side gate (`hasSiteFeature`), maybe a server preload (`loadFilterCatalog()`), then render one feature component. Wrap it in `<Suspense fallback={<LoadingRows/>}>` when the component uses `useSearchParams`.
 - **Admin pages** render inside `AdminShell`'s `max-w-7xl flex-col gap-6 px-4 py-6 md:px-8` column. Start with `<PageHeader title description actions/>`, then a filter `<form>` (inputs that apply on submit; `NativeSelect` and dates apply on change), then a table in `rounded-2xl border` with `overflow-x-auto`, then `<Pager/>`. Detail pages have a back link, then an `h1` row with a status badge, then `grid lg:grid-cols-[1fr_340px]` with `Card`s.
 - **Public pages** render inside `SiteHeader`/`SiteFooter`. Content is centred at `mx-auto max-w-7xl px-6 sm:px-8 lg:px-12`, scroll-ins use `<Reveal>`, and headings use an uppercase `font-heading` eyebrow plus a tight `tracking-tighter` h1, with `text-glass-accent-text` for emphasis.
-- **Metadata.** The root sets the title template `%s · Nexus`; pages export `metadata` or `generateMetadata`. Admin is `robots: noindex`. `robots.ts` disallows `/admin`, `/api`, `/account` and the auth routes.
+- **Metadata.** The root sets the title template `%s · WareOD`; pages export `metadata` or `generateMetadata`. Admin is `robots: noindex`. `robots.ts` disallows `/admin`, `/api`, `/account` and the auth routes.
 - Security headers live in `next.config.ts`: `nosniff`, `Referrer-Policy`, and `X-Frame-Options: DENY` on `/admin`. `poweredByHeader: false`.
 
 ### State handling

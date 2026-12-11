@@ -1,4 +1,4 @@
-# Nexus launch trailer (wareod.com)
+# WareOD launch trailer (wareod.com)
 
 A 30-second, 1920×1080 @ 30fps launch trailer built with [Remotion](https://www.remotion.dev). It is its own package: the Next app's tsconfig and eslint ignore this folder.
 
@@ -21,7 +21,7 @@ Handy flags: `--frames=0-149` renders one range, `--scale=0.5` renders a quick 5
 | 1 | `Hook` | 150 | City punches, then "Find warehouse space" with the General, Bonded and FTWZ chips |
 | 2 | `AiSearch` | 210 | The home AI bar typing a real example query, which turns into parsed filters and ranked matches |
 | 3 | `Listings` | 210 | A dotted India map with hub pins in the type colours, and floating verified listing cards |
-| 4 | `Engine` | 210 | The four-stage Nexus engine, then the live WMS features |
+| 4 | `Engine` | 210 | The four-stage WareOD engine, then the live WMS features |
 | 5 | `Cta` | 180 | Logo reveal, then the `wareod.com` CTA |
 
 Transitions overlap by 15 frames, so the total is 900 frames, or 30 s. Lengths are set in `SCENES` in `src/theme.ts`.

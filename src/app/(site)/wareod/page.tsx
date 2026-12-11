@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils"
 import { env } from "@/core/config/env"
 
 export const metadata: Metadata = {
-  title: "Nexus Engine",
+  title: "WareOD Engine",
   description: "The matching engine behind our warehouse search, and the warehouse management system our operations run on.",
 }
 
@@ -119,15 +119,15 @@ const TRUST = [
 ]
 
 /** Signed-in only (proxy.ts), and the account needs some granted access. */
-export default function NexusPage() {
+export default function WareODPage() {
   return (
-    <RequireSiteAccess returnTo="/nexus">
-      <NexusContent />
+    <RequireSiteAccess returnTo="/wareod">
+      <WareODContent />
     </RequireSiteAccess>
   )
 }
 
-async function NexusContent() {
+async function WareODContent() {
   const [canSearch, canEnquire] = await Promise.all([hasSiteFeature("search"), canOfferEnquiry()])
   return (
     <div className="-mb-px flex flex-col text-white">
@@ -136,7 +136,7 @@ async function NexusContent() {
         <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-6 text-center sm:px-8 lg:px-12">
           <SectionBadge className="mb-6">Platform</SectionBadge>
           <h1 className="font-heading text-5xl leading-none font-black tracking-tight uppercase sm:text-7xl lg:text-8xl">
-            <span className="block bg-gradient-to-r from-glass-accent-text to-glass-accent bg-clip-text text-transparent">Nexus</span>
+            <span className="block bg-gradient-to-r from-glass-accent-text to-glass-accent bg-clip-text text-transparent">WareOD</span>
             <span className="block">Engine</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-glass-text-2 sm:text-lg">
@@ -163,7 +163,7 @@ async function NexusContent() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
           <SectionIntro
             title="Tech-enabled storage &"
-            accent="Nexus WMS"
+            accent="WareOD WMS"
             lede="Inbound, stock and dispatch tracked container by container, with the paperwork generated as you go."
             className="mb-12 sm:mb-16"
           />
@@ -189,7 +189,7 @@ async function NexusContent() {
             {/* The live flow, as a pipeline. Decorative summary of the cards below. */}
             <div className="relative mt-8">
             <div aria-hidden className="absolute top-6 right-[10%] left-[10%] hidden h-px bg-gradient-to-r from-white/10 via-glass-accent/60 to-white/10 sm:block" />
-            <ol aria-label="How stock moves through Nexus WMS" className="relative grid grid-cols-1 gap-3 sm:grid-cols-5 sm:gap-2">
+            <ol aria-label="How stock moves through WareOD WMS" className="relative grid grid-cols-1 gap-3 sm:grid-cols-5 sm:gap-2">
               {FLOW.map((f, i) => (
                 <li key={f.label} className="relative flex items-center gap-3 sm:flex-col sm:text-center">
                   <span className="gl-surface gl-plain relative flex size-12 shrink-0 items-center justify-center rounded-[14px] text-glass-accent-text">
