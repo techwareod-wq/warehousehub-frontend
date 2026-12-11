@@ -4,8 +4,6 @@ import { useRef, useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowRight, Loader2, Search } from "lucide-react"
 import { GlassButton, GlassInput, glassSurface } from "@/components/glass"
-import { useSignedIn } from "@/core/auth/use-signed-in"
-import { env } from "@/core/config/env"
 import { useSiteFeature } from "@/features/users"
 import { cn } from "@/lib/utils"
 import { aiSearchHref, MAX_QUERY_CHARS } from "../lib/examples"
@@ -14,12 +12,11 @@ import "../home-search.css"
 
 /**
  * The home hero's natural-language search bar. It only navigates: the
- * /search page runs the AI search for its `ai` param. Signed-out visitors
- * go through Clerk's sign-in and come back to the same /search URL.
+ * /search page runs the AI search for its `ai` param. Open to everyone,
+ * signed in or not (crunch rate-limits anonymous AI search).
  */
 export function HomeSearchBar() {
   const router = useRouter()
-  const { isLoaded, isSignedIn } = useSignedIn()
   // /search itself needs the search feature; the AI run needs ai_search on top.
   const canSearch = useSiteFeature("search")
   const canAI = useSiteFeature("ai_search")
@@ -44,13 +41,6 @@ export function HomeSearchBar() {
       return
     }
     const href = aiSearchHref(text)
-    // NEXT_PUBLIC_BYPASS_AUTH preview: anonymous visitors search without signing in.
-    if (!env.bypassAuth && isLoaded && !isSignedIn) {
-      // Clerk's <SignIn /> sends the visitor to redirect_url once they're in.
-      const back = new URL(href, window.location.origin).toString()
-      startTransition(() => router.push(`/sign-in?redirect_url=${encodeURIComponent(back)}`))
-      return
-    }
     if (!canSearch || !canAI) {
       setNotice(true)
       return

@@ -29,10 +29,11 @@ export const getSiteAccess = cache(async (): Promise<SiteAccess> => {
 })
 
 /**
- * Features every visitor has: the public ones, plus ai_search while the
- * NEXT_PUBLIC_BYPASS_AUTH preview is on (crunch rate-limits anonymous AI search).
+ * Features every visitor has, signed in or not: the public ones plus AI
+ * search (crunch's /v1/public/search/ai answers anonymously and rate-limits
+ * per visitor).
  */
-const ANONYMOUS_FEATURES: SiteFeature[] = env.bypassAuth ? [...PUBLIC_SITE_FEATURES, "ai_search"] : PUBLIC_SITE_FEATURES
+const ANONYMOUS_FEATURES: SiteFeature[] = [...PUBLIC_SITE_FEATURES, "ai_search"]
 
 /** The visitor's effective features: the anonymous ones plus whatever they were granted. */
 export async function getSiteFeatures(): Promise<SiteFeature[]> {
