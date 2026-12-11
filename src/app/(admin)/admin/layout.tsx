@@ -5,6 +5,7 @@ import { AdminShell } from "@/components/admin/admin-shell"
 import { NoAccess } from "@/components/admin/no-access"
 import { ApiError } from "@/core/api"
 import { serverApi } from "@/core/api/server-client"
+import { getUserId, hasAdminSession } from "@/core/auth/server"
 import { accessApi, type Access } from "@/features/access"
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } }
@@ -29,5 +30,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     }
     throw err
   }
-  return <AdminShell access={access}>{children}</AdminShell>
+  // Logged in through the navbar's hardcoded admin login rather than Clerk.
+  const [userId, admin] = await Promise.all([getUserId(), hasAdminSession()])
+  return (
+    <AdminShell access={access} serviceLogin={admin && !userId}>
+      {children}
+    </AdminShell>
+  )
 }

@@ -21,7 +21,6 @@ import {
 import { GlassButtonLink, glassButton } from "@/components/glass"
 import { Reveal } from "@/components/site/reveal"
 import { SectionBadge, SectionIntro } from "@/components/site/section-heading"
-import { RequireSiteAccess } from "@/components/site/require-site-access"
 import { canOfferEnquiry, hasSiteFeature } from "@/features/users/lib/server-access"
 import { cn } from "@/lib/utils"
 import { env } from "@/core/config/env"
@@ -118,16 +117,8 @@ const TRUST = [
   },
 ]
 
-/** Signed-in only (proxy.ts), and the account needs some granted access. */
-export default function WareODPage() {
-  return (
-    <RequireSiteAccess returnTo="/wareod">
-      <WareODContent />
-    </RequireSiteAccess>
-  )
-}
-
-async function WareODContent() {
+/** Public: open to every visitor, signed in or not (proxy.ts). */
+export default async function WareODPage() {
   const [canSearch, canEnquire] = await Promise.all([hasSiteFeature("search"), canOfferEnquiry()])
   return (
     <div className="-mb-px flex flex-col text-white">

@@ -4,11 +4,12 @@ import { useState, useSyncExternalStore } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { UserButton } from "@clerk/nextjs"
-import { ArrowLeft, Menu, Monitor, Moon, ShieldCheck, Sun } from "lucide-react"
+import { ArrowLeft, LogOut, Menu, Monitor, Moon, ShieldCheck, Sun } from "lucide-react"
 import { ThemeProvider, useTheme } from "next-themes"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui"
 import { BRAND } from "@/core/config/brand"
 import { AccessProvider, type Access } from "@/features/access"
+import { adminLogout } from "@/features/admin-login/actions"
 import { cn } from "@/lib/utils"
 import { ADMIN_NAV } from "./admin-nav"
 
@@ -76,7 +77,7 @@ function ThemeSwitch() {
   )
 }
 
-function Rail({ access, onNavigate }: { access: Access; onNavigate?: () => void }) {
+function Rail({ access, serviceLogin, onNavigate }: { access: Access; serviceLogin: boolean; onNavigate?: () => void }) {
   const roles = (["editor", "approver", "attributes"] as const).filter((p) => access.can[p])
   return (
     <div className="flex h-full flex-col bg-zinc-950 text-zinc-300">
@@ -89,7 +90,15 @@ function Rail({ access, onNavigate }: { access: Access; onNavigate?: () => void 
       </div>
       <div className="flex flex-col gap-2 border-t border-zinc-800 p-3">
         <div className="flex items-center gap-2">
-          <UserButton />
+          {serviceLogin ? (
+            <form action={adminLogout}>
+              <button type="submit" title="Log out" aria-label="Log out" className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100">
+                <LogOut className="size-4" />
+              </button>
+            </form>
+          ) : (
+            <UserButton />
+          )}
           <div className="flex min-w-0 flex-col">
             <span className="truncate text-xs text-zinc-200">{access.email}</span>
             <span className="text-[10px] tracking-wider text-zinc-500 uppercase">
@@ -109,19 +118,19 @@ function Rail({ access, onNavigate }: { access: Access; onNavigate?: () => void 
 }
 
 /** Admin chrome: a dark rail (unmistakably not the public site) + content. */
-export function AdminShell({ access, children }: { access: Access; children: React.ReactNode }) {
+export function AdminShell({ access, serviceLogin = false, children }: { access: Access; serviceLogin?: boolean; children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       <AccessProvider access={access}>
         <div className="flex h-screen overflow-hidden">
           <aside className="hidden w-60 shrink-0 md:block">
-            <Rail access={access} />
+            <Rail access={access} serviceLogin={serviceLogin} />
           </aside>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetContent side="left" className="w-64 p-0" showCloseButton={false}>
               <SheetTitle className="sr-only">Navigation</SheetTitle>
-              <Rail access={access} onNavigate={() => setOpen(false)} />
+              <Rail access={access} serviceLogin={serviceLogin} onNavigate={() => setOpen(false)} />
             </SheetContent>
           </Sheet>
           <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">

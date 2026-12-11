@@ -7,9 +7,9 @@ import { getSiteFeatures } from "@/features/users/lib/server-access"
 export const dynamic = "force-dynamic"
 
 /**
- * Layout for the public site. Home, Explore, Finder, Search, warehouse pages
- * and Contact are open to everyone; Account and WareOD Engine need sign-in
- * (proxy.ts) and some granted access (RequireSiteAccess on those pages).
+ * Layout for the public site. Home, Explore, Finder, Search, warehouse pages,
+ * WareOD Engine and Contact are open to everyone; Account needs sign-in
+ * (proxy.ts) and some granted access (RequireSiteAccess on that page).
  * The provider carries the visitor's effective features (public + granted).
  * The public site is always dark (the admin panel has its own theme toggle);
  * .site swaps in the public palette and type, .gl-page the liquid-glass

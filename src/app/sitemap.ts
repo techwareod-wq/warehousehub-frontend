@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${env.siteUrl}/`, changeFrequency: "daily", priority: 1 },
     { url: `${env.siteUrl}/search`, changeFrequency: "daily", priority: 0.8 },
     { url: `${env.siteUrl}/explore`, changeFrequency: "daily", priority: 0.8 },
+    { url: `${env.siteUrl}/wareod`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${env.siteUrl}/enquire`, changeFrequency: "monthly", priority: 0.5 },
   ]
   try {

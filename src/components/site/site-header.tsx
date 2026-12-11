@@ -1,20 +1,22 @@
 import { Show, SignInButton, UserButton } from "@clerk/nextjs"
 import { GlassButton } from "@/components/glass"
 import { glassClerkAppearance } from "@/components/glass/clerk-appearance"
-import { getUserId } from "@/core/auth/server"
+import { getUserId, hasAdminSession } from "@/core/auth/server"
 import { env } from "@/core/config/env"
+import { AdminLoginButton } from "@/features/admin-login/components/admin-login-button"
 import { canOfferEnquiry } from "@/features/users/lib/server-access"
 import { SiteNav } from "./site-nav"
 
 export async function SiteHeader() {
-  const [canEnquire, userId] = await Promise.all([canOfferEnquiry(), getUserId()])
+  const [canEnquire, userId, admin] = await Promise.all([canOfferEnquiry(), getUserId(), hasAdminSession()])
   return (
     <SiteNav
       canEnquire={canEnquire}
       signedIn={!!userId}
       actions={
-        // NEXT_PUBLIC_BYPASS_AUTH preview: no Log in / user button.
-        env.bypassAuth ? null : (
+        <>
+        {/* NEXT_PUBLIC_BYPASS_AUTH preview: no Log in / user button. */}
+        {env.bypassAuth ? null : (
         <>
           <Show when="signed-in">
             <UserButton appearance={glassClerkAppearance} />
@@ -27,7 +29,10 @@ export async function SiteHeader() {
             </SignInButton>
           </Show>
         </>
-        )
+        )}
+        {/* Far right: the hardcoded admin login. */}
+        <AdminLoginButton loggedIn={admin} />
+        </>
       }
     />
   )

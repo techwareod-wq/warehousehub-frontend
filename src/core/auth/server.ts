@@ -1,5 +1,7 @@
 import "server-only"
+import { cookies } from "next/headers"
 import { auth } from "@clerk/nextjs/server"
+import { ADMIN_COOKIE, adminServiceToken, isAdminSession } from "@/core/auth/admin-session"
 import { env } from "@/core/config/env"
 
 /**
@@ -7,11 +9,22 @@ import { env } from "@/core/config/env"
  * touch Clerk and every visitor is anonymous.
  */
 
-/** The visitor's backend bearer token, or null when signed out / Clerk is off. */
+/** Whether the visitor holds a valid hardcoded admin session (navbar Login). */
+export async function hasAdminSession(): Promise<boolean> {
+  return isAdminSession((await cookies()).get(ADMIN_COOKIE)?.value)
+}
+
+/**
+ * The visitor's backend bearer token: their Clerk token when signed in, else
+ * the crunch service token when they hold an admin session, else null.
+ */
 export async function getAuthToken(): Promise<string | null> {
-  if (env.clerkDisabled) return null
-  const { getToken } = await auth()
-  return getToken()
+  if (!env.clerkDisabled) {
+    const { getToken } = await auth()
+    const token = await getToken()
+    if (token) return token
+  }
+  return (await hasAdminSession()) ? adminServiceToken() : null
 }
 
 /** The signed-in Clerk user id, or null. */
