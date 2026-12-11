@@ -22,7 +22,14 @@ export const env = {
    * Clerk stays wired; unset or "false" restores the sign-in gate. The admin
    * panel, /account and enquiries still need a session either way.
    */
-  bypassAuth: process.env.NEXT_PUBLIC_BYPASS_AUTH === "true",
+  bypassAuth: process.env.NEXT_PUBLIC_BYPASS_AUTH === "true" || process.env.NEXT_PUBLIC_DISABLE_CLERK === "true",
+  /**
+   * TEMPORARY kill switch: "true" takes Clerk out of the app entirely (no
+   * provider, no middleware, no session tokens). Implies bypassAuth; the
+   * admin panel, /account and sign-in pages redirect home and enquiries are
+   * paused. Unset or "false" restores Clerk.
+   */
+  clerkDisabled: process.env.NEXT_PUBLIC_DISABLE_CLERK === "true",
   /**
    * Prices (rent per sq ft) on the public site: hidden unless "true". Off also
    * removes the rent filter, price sorts and price wording. The admin panel

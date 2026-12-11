@@ -25,6 +25,8 @@ const PUBLIC_PREVIEW_FEATURES: SiteFeature[] = ["search", "ai_search", "listings
  * request, shared by the (site) layout and its pages.
  */
 export const getSiteAccess = cache(async (): Promise<SiteAccess> => {
+  // NEXT_PUBLIC_DISABLE_CLERK: nobody can be signed in, so skip the profile call.
+  if (env.clerkDisabled) return { kind: "public", features: PUBLIC_PREVIEW_FEATURES }
   try {
     const profile = await profileApi(serverApi()).get()
     if (!env.bypassAuth) return { kind: "ok", profile }

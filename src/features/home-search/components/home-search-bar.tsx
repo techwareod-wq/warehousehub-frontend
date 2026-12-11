@@ -2,9 +2,9 @@
 
 import { useRef, useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
-import { useAuth } from "@clerk/nextjs"
 import { ArrowRight, Loader2, Search } from "lucide-react"
 import { GlassButton, GlassInput, glassSurface } from "@/components/glass"
+import { useSignedIn } from "@/core/auth/use-signed-in"
 import { env } from "@/core/config/env"
 import { useSiteFeature } from "@/features/users"
 import { cn } from "@/lib/utils"
@@ -19,7 +19,7 @@ import "../home-search.css"
  */
 export function HomeSearchBar() {
   const router = useRouter()
-  const { isLoaded, isSignedIn } = useAuth()
+  const { isLoaded, isSignedIn } = useSignedIn()
   // /search itself needs the search feature; the AI run needs ai_search on top.
   const canSearch = useSiteFeature("search")
   const canAI = useSiteFeature("ai_search")

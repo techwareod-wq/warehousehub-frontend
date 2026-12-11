@@ -1,5 +1,5 @@
 import "server-only"
-import { auth } from "@clerk/nextjs/server"
+import { getAuthToken } from "@/core/auth/server"
 import { backendUrl } from "./backend-url"
 import { HttpClient } from "./http-client"
 
@@ -12,8 +12,7 @@ export function serverApi(): HttpClient {
   return new HttpClient({
     baseUrl: backendUrl(),
     headers: async (): Promise<Record<string, string>> => {
-      const { getToken } = await auth()
-      const token = await getToken()
+      const token = await getAuthToken()
       return token ? { Authorization: `Bearer ${token}` } : {}
     },
     init: { cache: "no-store", redirect: "manual" },

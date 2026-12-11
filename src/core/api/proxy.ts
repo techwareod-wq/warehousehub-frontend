@@ -1,5 +1,5 @@
 import "server-only"
-import { auth } from "@clerk/nextjs/server"
+import { getAuthToken } from "@/core/auth/server"
 import { NextResponse } from "next/server"
 import { backendUrl } from "./backend-url"
 import { CLIENT_HEADER } from "./browser-client"
@@ -51,8 +51,7 @@ export async function proxyRequest(req: Request, segments: string[]): Promise<Re
   req.headers.forEach((value, key) => {
     if (!DROP_REQUEST.has(key.toLowerCase())) headers.append(key, value)
   })
-  const { getToken } = await auth()
-  const token = await getToken()
+  const token = await getAuthToken()
   if (token) headers.set("Authorization", `Bearer ${token}`)
 
   const target = new URL(`${backendUrl()}/${segments.map(encodeURIComponent).join("/")}`)

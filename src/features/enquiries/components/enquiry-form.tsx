@@ -7,6 +7,7 @@ import { Button, Input, Textarea } from "@/components/ui"
 import { FormRow } from "@/components/common"
 import { glassSurface } from "@/components/glass"
 import { ApiError, browserApi, errorMessage } from "@/core/api"
+import { env } from "@/core/config/env"
 import { getSessionId, lastSearchId, newIdempotencyKey } from "@/core/session/visitor-session"
 import { profileApi } from "@/features/users"
 import { cn } from "@/lib/utils"
@@ -43,6 +44,11 @@ export function EnquiryForm({
             : "Describe the space you're looking for and our team will find options for you."}
         </p>
       </div>
+      {env.clerkDisabled ? (
+        // NEXT_PUBLIC_DISABLE_CLERK: enquiries need a session, so they're paused.
+        <div className="rounded-2xl bg-muted/50 p-4 text-sm">Enquiries are temporarily unavailable. Please check back soon.</div>
+      ) : (
+      <>
       <Show when="signed-out">
         <div className="flex flex-col items-start gap-3 rounded-2xl bg-muted/50 p-4">
           <p className="text-sm">Sign in to send an enquiry — it takes a few seconds with Google or an email code.</p>
@@ -54,6 +60,8 @@ export function EnquiryForm({
       <Show when="signed-in">
         <SignedInForm listingShortId={listingShortId} initialMessage={initialMessage} /* EXPLORE-FILTERS: + initialMessage */ />
       </Show>
+      </>
+      )}
     </div>
   )
 }

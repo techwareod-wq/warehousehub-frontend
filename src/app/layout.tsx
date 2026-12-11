@@ -26,14 +26,14 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <ClerkProvider>
+  const page = (
       <html lang="en" suppressHydrationWarning className={cn("h-full antialiased font-sans", inter.variable, newsreader.variable, geistMono.variable, outfit.variable, jakarta.variable)}>
         <body className="flex min-h-full flex-col bg-background text-foreground">
           {children}
           <Toaster />
         </body>
       </html>
-    </ClerkProvider>
   )
+  // NEXT_PUBLIC_DISABLE_CLERK: no provider, so no Clerk script or keys are needed.
+  return env.clerkDisabled ? page : <ClerkProvider>{page}</ClerkProvider>
 }

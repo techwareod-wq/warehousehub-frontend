@@ -1,13 +1,13 @@
 import { Show, SignInButton, UserButton } from "@clerk/nextjs"
-import { auth } from "@clerk/nextjs/server"
 import { GlassButton } from "@/components/glass"
 import { glassClerkAppearance } from "@/components/glass/clerk-appearance"
+import { getUserId } from "@/core/auth/server"
 import { env } from "@/core/config/env"
 import { hasSiteFeature } from "@/features/users/lib/server-access"
 import { SiteNav } from "./site-nav"
 
 export async function SiteHeader() {
-  const [canSearch, canEnquire, { userId }] = await Promise.all([hasSiteFeature("search"), hasSiteFeature("enquiries"), auth()])
+  const [canSearch, canEnquire, userId] = await Promise.all([hasSiteFeature("search"), hasSiteFeature("enquiries"), getUserId()])
   return (
     <SiteNav
       canSearch={canSearch}
